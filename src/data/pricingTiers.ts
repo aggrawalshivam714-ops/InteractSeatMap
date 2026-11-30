@@ -1,0 +1,48 @@
+import { SeatTier, TierInfo } from '@/types/theatre'
+
+export const PRICING_TIERS: Record<SeatTier, TierInfo> = {
+  vip: {
+    tier: 'vip',
+    name: 'Royal VIP',
+    price: 185,
+    badgeColor: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    glowColor: 'rgba(245, 158, 11, 0.4)',
+    fillColor: '#F59E0B',
+    borderColor: '#FCD34D',
+    description: 'Front-row prime acoustic zone with complimentary champagne and VIP lounge access.',
+    perks: ['VIP Lounge Access', 'Welcome Champagne', 'Priority Entrance', 'Commemorative Programme'],
+  },
+  premium: {
+    tier: 'premium',
+    name: 'Premium Stalls',
+    price: 135,
+    badgeColor: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+    glowColor: 'rgba(168, 85, 247, 0.4)',
+    fillColor: '#8B5CF6',
+    borderColor: '#C084FC',
+    description: 'Immersive central stalls and dress circle views with optimal acoustics and sightlines.',
+    perks: ['Optimal Sightlines', 'Superior Sound Stage', 'Express Bar Service'],
+  },
+  standard: {
+    tier: 'standard',
+    name: 'Standard Circle',
+    price: 85,
+    badgeColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    glowColor: 'rgba(16, 185, 129, 0.35)',
+    fillColor: '#10B981',
+    borderColor: '#34D399',
+    description: 'Elevated panoramic views offering full stage vision from the mezzanine and upper circle.',
+    perks: ['Panoramic Stage View', 'Great Value Experience'],
+  },
+  restricted: {
+    tier: 'restricted',
+    name: 'Upper Balcony',
+    price: 55,
+    badgeColor: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    glowColor: 'rgba(14, 165, 233, 0.35)',
+    fillColor: '#0EA5E9',
+    borderColor: '#38BDF8',
+    description: 'Budget-friendly upper tier seats with full theatrical sound projection.',
+    perks: ['Accessible Pricing', 'Complete Ensemble Overview'],
+  },
+}

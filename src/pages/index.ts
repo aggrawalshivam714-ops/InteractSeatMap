@@ -1,0 +1,6 @@
+export * from './HomePage'
+export * from './EventDetailsPage'
+export * from './SeatingPage'
+export * from './CheckoutPage'
+export * from './ConfirmationPage'
+export * from './NotFoundPage'
