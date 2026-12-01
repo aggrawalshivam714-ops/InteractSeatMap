@@ -1,203 +1,170 @@
-# 🎭 Lumina Grand Theatre — Interactive Ticket Booking System
+# Lumina Grand Theatre – Interactive Ticket Booking System
 
-An enterprise-grade, high-performance foundation for a modern Interactive Theatre & Opera Ticket Booking System. Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, **Zustand**, **Framer Motion**, and a custom **Scalable SVG Theatre Seating Engine**.
+An interactive theatre ticket booking application built with React, TypeScript, and modern frontend technologies. The platform provides a visual auditorium seating experience where users can explore theatre productions, select seats, view ticket prices, and complete a simulated booking process.
 
----
+## Overview
 
-## 🌟 Executive Overview & Design System
+Lumina Grand Theatre aims to improve the traditional ticket booking experience through an interactive and responsive interface.
 
-The system embodies a **luxurious theatre-ticketing aesthetic** designed for world-renowned opera houses, West End venues, and Broadway stages:
+The application features a dynamically generated SVG seating layout, allowing users to select seats, explore different seating categories, and view pricing information in real time. It also includes a simulated seat reservation timer and a multi-step booking workflow.
 
-* **Atmospheric Palette**: Deep obsidian noir backgrounds (`#090A0F`, `#12141D`), antique gold accents (`#F59E0B`, `#FCD34D`), royal amethyst touches (`#8B5CF6`), and emerald seat tiers.
-* **Theatrical Lighting**: Simulated warm proscenium spotlight rays, stage footlights, and acoustic wave guides.
-* **Glassmorphism**: Multi-layered backdrop blurs (`backdrop-blur-xl`), 1px subtle golden borders, and floating contextual tooltips.
-* **Typography**: Regal serif headings (*Playfair Display*, *Cinzel*) coupled with clean, legible geometric sans-serif for numbers and metadata (*Plus Jakarta Sans*).
+## Key Features
 
----
+- **Interactive Seating Map:** Dynamically generated SVG-based theatre seating layout.
+- **Seat Selection:** Select and deselect seats with real-time status updates.
+- **Seating Categories:** Multiple seating tiers, including VIP, Premium, Standard, and Balcony.
+- **Dynamic Pricing:** Ticket prices are calculated according to the selected seating category.
+- **Seat Reservation Timer:** Simulated 10-minute reservation countdown.
+- **Zoom and Navigation:** Zoom in, zoom out, and reset controls for the seating map.
+- **Booking Management:** Manage selected shows, showtimes, seats, and customer information.
+- **Checkout Process:** View booking details and an itemized price breakdown.
+- **Booking Confirmation:** Generate a digital ticket confirmation with a reference code.
+- **Responsive Interface:** Modern UI designed for an accessible and consistent user experience.
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-| Technology | Version / Purpose |
-| :--- | :--- |
-| **React** | `^19.3.1` — Modern concurrent React components |
-| **TypeScript** | `^5.9.3` — Strict type safety, clean domain models, and zero `any` |
-| **Vite** | `^8.3.6` — Lightning-fast ES module development server and optimized bundler |
-| **Tailwind CSS** | `^4.3.5` with `@tailwindcss/vite` — Modern utility-first CSS engine |
-| **Zustand** | `^5.1.0` — Lightweight reactive state management with persistence |
-| **Framer Motion** | `^14.14.0` — Smooth fluid layout transitions and spring physics |
-| **React Router** | `^7.18.6` — Client-side declarative routing and navigation |
-| **Lucide React** | `^1.77.0` — Consistent iconography across all pages and widgets |
-| **SVG Seating Engine**| Pure mathematical polar coordinate generation for curved proscenium auditorium seating |
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based frontend development |
+| TypeScript | Static typing and maintainable code |
+| Vite | Development server and build tooling |
+| Tailwind CSS | Responsive UI styling |
+| Zustand | Application state management |
+| Framer Motion | UI animations and transitions |
+| React Router | Client-side navigation |
+| Lucide React | Icon library |
+| SVG | Interactive theatre seating visualization |
 
----
+## Project Architecture
 
-## 🏛️ Scalable Folder Architecture
+The project follows a modular component-based architecture.
 
-The project adheres to a clean, modular architecture separating concerns across dedicated directories:
-
-```
-interactive-seat/
-├── public/
-│   ├── favicon.svg
-│   └── theatre-icon.svg             # Custom theatrical emblem
-├── src/
-│   ├── assets/                      # Static brand imagery and graphics
-│   ├── components/
-│   │   ├── common/                  # Reusable atomic UI components
-│   │   │   ├── Badge.tsx            # Status pills and tier indicators
-│   │   │   ├── Button.tsx           # Framer Motion animated buttons (primary, secondary, outline, ghost)
-│   │   │   ├── Card.tsx             # Glassmorphic containers with custom border glows
-│   │   │   ├── Modal.tsx            # Accessible backdrop-blur dialogs
-│   │   │   ├── Tooltip.tsx          # Floating hover tooltips
-│   │   │   └── index.ts             # Central re-exports
-│   │   ├── layout/                  # Application layout wrappers
-│   │   │   ├── Footer.tsx           # Venue contacts, box office hours, guarantees
-│   │   │   ├── Navbar.tsx           # Sticky navigation, cart summary badge, active hold timer
-│   │   │   ├── PageContainer.tsx    # Atmospheric stage spotlight background shell
-│   │   │   └── index.ts
-│   │   ├── seating/                 # The core SVG seating engine
-│   │   │   ├── TheatreMap.tsx       # Interactive SVG auditorium seating plan
-│   │   │   ├── TheatreStage.tsx     # Curved stage apron, footlights, proscenium arch
-│   │   │   ├── SeatNode.tsx         # SVG theatre chair (backrest, cushion, armrests, accessibility dot)
-│   │   │   ├── SeatingLegend.tsx    # Filterable tier chips (VIP, Premium, Standard, Balcony)
-│   │   │   ├── SeatingSummaryBar.tsx# Floating bottom dock with selected seats & checkout CTA
-│   │   │   ├── ZoomControls.tsx     # Zoom in, zoom out, reset pan/scale
-│   │   │   └── index.ts
-│   │   └── booking/                 # Checkout and confirmation widgets
-│   │       ├── ShowtimeSelector.tsx # Date & time selector pills
-│   │       ├── TicketReceiptCard.tsx# Boarding-pass style ticket pass with QR/barcode
-│   │       └── index.ts
-│   ├── data/                        # Mock data and configuration matrices
-│   │   ├── pricingTiers.ts          # Tier definitions, prices, colors, perks
-│   │   ├── showsData.ts             # Repertoire catalog (The Phantom's Requiem, Hamlet, Swan Lake)
-│   │   ├── theatreConfig.ts         # Auditorium dimensions and concentric row seat generator
-│   │   └── index.ts
-│   ├── hooks/                       # Custom reusable React hooks
-│   │   ├── useCountdownTimer.ts     # 10-minute hold reservation timer with warning threshold
-│   │   ├── useSeating.ts            # Filtered seats, tier aggregations, capacity metrics
-│   │   └── index.ts
-│   ├── pages/                       # Route view components
-│   │   ├── HomePage.tsx             # Productions showcase, featured premiere, synopsis
-│   │   ├── SeatingPage.tsx          # The centerpiece interactive SVG seating plan
-│   │   ├── CheckoutPage.tsx         # Patron details, order breakdown, cart hold countdown
-│   │   ├── ConfirmationPage.tsx     # Official ticket pass, barcode, arrival guidelines
-│   │   ├── NotFoundPage.tsx         # Theatrical 404 screen
-│   │   └── index.ts
-│   ├── routes/                      # React Router configuration
-│   │   └── index.tsx                # AppRoutes definition with layout integration
-│   ├── stores/                      # Zustand state management
-│   │   ├── useBookingStore.ts       # Selected show, showtimes, seats, hold timer, customer info
-│   │   ├── useUIStore.ts            # Zoom level, active tier filter, hovered seat, modals
-│   │   └── index.ts
-│   ├── types/                       # TypeScript interfaces and domain models
-│   │   ├── booking.ts               # Booking, PriceBreakdown, CustomerDetails
-│   │   ├── show.ts                  # Show, Showtime
-│   │   ├── theatre.ts               # Seat, SeatTier, SeatStatus, Section, TheatreConfig
-│   │   └── index.ts
-│   ├── utilities/                   # Helper functions
-│   │   ├── cn.ts                    # Tailwind class merge utility (clsx + tailwind-merge)
-│   │   ├── formatters.ts            # Currency ($), date/time, countdown (MM:SS), reference code
-│   │   ├── seatingMath.ts           # Polar-to-Cartesian trigonometry, stage distance
-│   │   └── index.ts
-│   ├── App.tsx                      # Root application wrapper with BrowserRouter
-│   ├── index.css                    # Tailwind CSS v4 setup, stage glows, custom scrollbars
-│   └── main.tsx                     # React DOM root entry
-├── eslint.config.js                 # Modern ESLint 9+ flat configuration
-├── index.html                       # HTML entry with Playfair Display & Plus Jakarta Sans
-├── package.json                     # Dependency manifests & NPM scripts
-├── tsconfig.app.json                # Strict TypeScript configuration with `@/*` path alias
-├── tsconfig.json                    # Solution configuration
-├── tsconfig.node.json               # Node tooling TypeScript configuration
-└── vite.config.ts                   # Vite bundler configuration with `@tailwindcss/vite`
+```text
+src/
+├── assets/              # Static assets
+├── components/
+│   ├── common/          # Reusable UI components
+│   ├── layout/          # Navbar, footer and layouts
+│   ├── seating/         # Interactive seating components
+│   └── booking/         # Booking and checkout components
+├── data/                # Theatre and pricing data
+├── hooks/               # Custom React hooks
+├── pages/               # Application pages
+├── routes/              # Routing configuration
+├── stores/              # Zustand state management
+├── types/               # TypeScript interfaces
+├── utilities/           # Helper functions
+├── App.tsx
+├── index.css
+└── main.tsx
 ```
 
----
+## Application Workflow
 
-## 🎯 Day 1 Foundation Highlights
+1. **Browse Productions:** Explore available theatre productions and show information.
+2. **Select a Showtime:** Choose the preferred date and performance time.
+3. **Choose Seats:** Interact with the auditorium map and select available seats.
+4. **Review Booking:** Check selected seats, ticket prices, and booking details.
+5. **Complete Checkout:** Enter customer information and confirm the simulated booking.
+6. **View Confirmation:** Access the generated digital ticket and booking reference.
 
-1. **Scalable SVG Seating Engine**:
-   - Geometrically placed curved rows modeling an authentic proscenium amphitheater (Orchestra Stalls, Dress Circle Mezzanine, Royal Balcony, and Flanking Private Royal Boxes).
-   - Ergonomic SVG seat glyphs with backrests, cushions, and armrests.
-   - Real-time seat status transitions: `available`, `selected`, `reserved`, `accessible`.
-   - Dynamic tier-based color gradients (VIP Gold, Premium Violet, Standard Emerald, Balcony Cyan).
-   - Interactive SVG hover tooltip with seat row, number, section name, price, and status.
-   - Interactive zoom & reset controls.
-
-2. **Zustand State Architecture**:
-   - `useBookingStore`: Tracks selected show, showtime, chosen seats (up to 8 tickets per transaction), calculated fee breakdowns, patron details, and confirmed bookings with LocalStorage persistence.
-   - `useUIStore`: Manages zoom factor, tier filter chips, modal dialogs, and active tooltips.
-
-3. **10-Minute Cart Hold Reservation Engine**:
-   - Selecting a seat starts a 10-minute hold reservation timer.
-   - Displays real-time countdown in the navbar, summary bar, and checkout screen.
-   - Subtle pulse and warning state under 2 minutes.
-
-4. **Multi-Page Routing**:
-   - `/`: Curated season productions with synopsis, duration, ratings, and instant booking CTA.
-   - `/seating`: The full interactive SVG auditorium map with tier filters and sticky checkout bar.
-   - `/checkout`: Attendee information form, itemized price breakdown, and confirmation trigger.
-   - `/confirmation`: Digital admission pass with mock barcode stub, arrival instructions, and print option.
-   - `*`: Thematic 404 page ("The Curtain Has Fallen").
-
----
-
-## 🚀 Getting Started
+## Installation and Setup
 
 ### Prerequisites
 
-* **Node.js**: v18.0.0 or later (tested on Node v24)
-* **npm**: v9.0.0 or later
+- Node.js 18 or later
+- npm 9 or later
+- Git
 
-### Installation
+### 1. Clone the Repository
 
 ```bash
-# Clone or navigate to the workspace
-cd "interactive-seat"
+git clone <repository-url>
+```
 
-# Dependencies are already installed, or run:
+### 2. Navigate to the Project Directory
+
+```bash
+cd interactive-seat
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
 ```
 
-### Development Server
-
-Start the local Vite development server:
+### 4. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-The application will be accessible at `http://localhost:5173`.
+Open the local URL displayed in your terminal, usually:
 
-### Production Build
+```text
+http://localhost:5173
+```
 
-Compile TypeScript and build the optimized production distribution:
+### 5. Create a Production Build
 
 ```bash
 npm run build
 ```
 
-Output will be generated in `dist/`.
-
-### Linting & Code Quality
-
-Validate all TypeScript and React code using ESLint:
+### 6. Run Code Quality Checks
 
 ```bash
 npm run lint
 ```
 
-Or auto-fix formatting:
+## State Management
 
-```bash
-npm run lint:fix
-```
+The application uses Zustand to manage booking and interface state.
 
----
+**Booking Store (`useBookingStore`)**
+- Selected theatre production
+- Showtime selection
+- Selected seats
+- Booking price calculations
+- Customer information
+- Booking confirmation data
 
-## 🔮 Roadmap (Day 2 & Beyond)
+**UI Store (`useUIStore`)**
+- Seating map zoom level
+- Active seating category filter
+- Selected and hovered seat states
+- Modal visibility
 
-* [ ] 3D Stage Sightline Simulator (mini POV preview from the selected seat's angle)
-* [ ] Multi-seat drag-select / contiguous party seat recommender
-* [ ] Stripe / Apple Pay checkout integration
-* [ ] Group discount coupon codes & seasonal gift vouchers
-* [ ] Real-time WebSocket seating hold synchronization for concurrent patrons
+## Current Implementation
+
+The current implementation focuses on frontend functionality and simulated booking operations.
+
+- Theatre seating is generated using SVG and mathematical positioning.
+- Seat selection and pricing updates are handled through client-side state.
+- The reservation countdown simulates temporary seat holding.
+- Booking confirmation is generated within the application.
+
+**Note:** This project currently uses simulated booking functionality. It does not represent a production payment gateway or server-side reservation system.
+
+## Future Enhancements
+
+- Backend integration for persistent bookings.
+- User authentication and booking history.
+- Real-time seat availability synchronization.
+- Payment gateway integration.
+- Advanced seat recommendation system.
+- 3D seating and stage-view simulation.
+- Group booking and discount management.
+
+## Project Objectives
+
+- Develop an interactive ticket booking interface.
+- Implement dynamic SVG-based seating visualization.
+- Apply state management in a multi-page React application.
+- Improve frontend architecture through reusable components.
+- Understand real-world booking workflows and UI interactions.
+
+## License
+
+This project is developed for educational and portfolio purposes. A license can be added when the repository's distribution terms are finalized.
